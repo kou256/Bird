@@ -8,9 +8,9 @@ function init(self)
 		game_over = gui.get_node("game_over"),
 		last_score = gui.get_node("last_score"),
 		high_score = gui.get_node("high_score"),
-		retry = gui.get_node("retry")
+		retry = gui.get_node("retry"),
 	}
-	
+
 	-- 各テキスト位置
 	self.text_position = {
 		title = gui.get_position(self.text_nodes.title),
@@ -20,15 +20,15 @@ function init(self)
 		game_over = gui.get_position(self.text_nodes.game_over),
 		last_score = gui.get_position(self.text_nodes.last_score),
 		high_score = gui.get_position(self.text_nodes.high_score),
-		retry = gui.get_position(self.text_nodes.retry)
+		retry = gui.get_position(self.text_nodes.retry),
 	}
-	
+
 	-- スコアとハイスコア
 	self.score = 0
 	self.high_score = 0
 end
 
-function on_message(self, message_id, message, sender)
+function on_message(self, message_id, message, _sender)
 	if message_id == hash("instruction") then
 		-- SキーかRキーが押された
 		if message.content == hash("start_play_text") or message.content == hash("restart_play_text") then
@@ -67,7 +67,7 @@ function on_message(self, message_id, message, sender)
 		-- 鳥が土管を飛び越えた
 		elseif message.content == hash("increment_score") then
 			self.score = self.score + 1
-			
+
 			-- ハイスコア更新
 			if self.score > self.high_score then
 				self.high_score = self.score

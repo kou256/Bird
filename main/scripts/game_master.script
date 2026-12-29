@@ -1,30 +1,30 @@
 local function send_instruction_to_gui(text)
-	msg.post("/gui/text#text", "instruction", {content = hash(text)})
+	msg.post("/gui/text#text", "instruction", { content = hash(text) })
 end
 
 local function send_instruction_to_object(text)
-	msg.post("/background/controller#cloud", "instruction", {content = hash(text)})
-	msg.post("/bird#bird", "instruction", {content = hash(text)})
-	msg.post("/claypipe/controller#claypipe", "instruction", {content = hash(text)})
+	msg.post("/background/controller#cloud", "instruction", { content = hash(text) })
+	msg.post("/bird#bird", "instruction", { content = hash(text) })
+	msg.post("/claypipe/controller#claypipe", "instruction", { content = hash(text) })
 end
 
 function init(self)
 	math.randomseed(os.time())
-	math.random();
-	math.random();
-	math.random();
+	local _ = math.random()
+	_ = math.random()
+	_ = math.random()
 
 	-- 現在の画面
 	self.curr_screen = "title"
-	
+
 	msg.post(".", "acquire_input_focus")
 end
 
-function on_message(self, message_id, message, sender)
+function on_message(self, message_id, message, _sender)
 	if message_id == hash("event") then
 		-- 鳥が土管を飛び越えた
 		if message.content == hash("pass_bird") then
-			msg.post("/gui/text#text", "instruction", {content = hash("increment_score")})
+			msg.post("/gui/text#text", "instruction", { content = hash("increment_score") })
 		-- 鳥が土管にぶつかった
 		elseif message.content == hash("crash_bird") then
 			self.curr_screen = "game_over"
@@ -35,10 +35,10 @@ function on_message(self, message_id, message, sender)
 	end
 end
 
-function on_input(self, action_id, action)
+function on_input(self, action_id, _action)
 	-- スペースキー
 	if action_id == hash("fly") then
-		msg.post("/bird#bird", "instruction", {content = hash("fly_high")})
+		msg.post("/bird#bird", "instruction", { content = hash("fly_high") })
 	-- Sキー
 	elseif action_id == hash("start") then
 		if self.curr_screen == "title" then
@@ -60,10 +60,10 @@ function on_input(self, action_id, action)
 		local system_info = sys.get_sys_info()
 		local system_name = system_info.system_name
 		if system_name == "Windows" or system_name == "Darwin" or system_name == "Linux" then
-			sys.exit(0);
+			sys.exit(0)
 		elseif system_name == "HTML5" then
 			-- HTML5の場合はリロード
-			sys.reboot();
+			sys.reboot()
 		end
 	end
 end
