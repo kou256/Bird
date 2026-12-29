@@ -17,32 +17,34 @@ function init(self)
 		"claypipe_2",
 		"claypipe_3",
 		"claypipe_4",
-		"claypipe_5"
+		"claypipe_5",
 	}
 
-	for i, claypipe in ipairs(self.all_claypipe) do
+	for _, claypipe in ipairs(self.all_claypipe) do
 		local claypipe_pos = go.get_position(claypipe)
 
-		claypipe_pos = vmath.vector3(claypipe_pos.x, vmath.lerp(math.random(), CLAYPIPE_MIN_Y, CLAYPIPE_MAX_Y), claypipe_pos.z)
+		claypipe_pos =
+			vmath.vector3(claypipe_pos.x, vmath.lerp(math.random(), CLAYPIPE_MIN_Y, CLAYPIPE_MAX_Y), claypipe_pos.z)
 		--claypipe_pos = vmath.vector3(claypipe_pos.x, CLAYPIPE_MAX_Y - (48 * math.random(0, 12)), claypipe_pos.z)
 		go.set_position(claypipe_pos, claypipe)
 	end
 end
 
-function update(self, dt)
+function update(self, _dt)
 	if self.can_move == true then
-		for i, claypipe in ipairs(self.all_claypipe) do
+		for _, claypipe in ipairs(self.all_claypipe) do
 			local claypipe_pos = go.get_position(claypipe)
 
 			claypipe_pos.x = claypipe_pos.x - self.SCROOL_SPEED
 
 			-- 振り出しに戻る
 			if claypipe_pos.x == CLAYPIPE_LIMIT_X then
-				claypipe_pos = vmath.vector3(1968, vmath.lerp(math.random(), CLAYPIPE_MIN_Y, CLAYPIPE_MAX_Y), claypipe_pos.z)
+				claypipe_pos =
+					vmath.vector3(1968, vmath.lerp(math.random(), CLAYPIPE_MIN_Y, CLAYPIPE_MAX_Y), claypipe_pos.z)
 				--claypipe_pos = vmath.vector3(1968, CLAYPIPE_MAX_Y - (48 * math.random(0, 12)), claypipe_pos.z)
-			-- 鳥が土管を飛び越えた
+				-- 鳥が土管を飛び越えた
 			elseif claypipe_pos.x == CLAYPIPE_JUDGE_X then
-				msg.post("/game_master#game_master", "event", {content = hash("pass_bird")})
+				msg.post("/game_master#game_master", "event", { content = hash("pass_bird") })
 			end
 
 			go.set_position(claypipe_pos, claypipe)
@@ -50,12 +52,12 @@ function update(self, dt)
 	end
 end
 
-function on_message(self, message_id, message, sender)
+function on_message(self, message_id, message, _sender)
 	if message_id == hash("instruction") then
 		if message.content == hash("start_move") then
 			self.can_move = true
 		-- 鳥が死んだ
-		elseif message.content == hash("stop_move")then
+		elseif message.content == hash("stop_move") then
 			self.can_move = false
 		elseif message.content == hash("restart_move") then
 			self.can_move = true
@@ -63,7 +65,11 @@ function on_message(self, message_id, message, sender)
 			for i, claypipe in ipairs(self.all_claypipe) do
 				local claypipe_pos = go.get_position(claypipe)
 
-				claypipe_pos = vmath.vector3(1968 + 480 * (i - 1), vmath.lerp(math.random(), CLAYPIPE_MIN_Y, CLAYPIPE_MAX_Y), claypipe_pos.z)
+				claypipe_pos = vmath.vector3(
+					1968 + 480 * (i - 1),
+					vmath.lerp(math.random(), CLAYPIPE_MIN_Y, CLAYPIPE_MAX_Y),
+					claypipe_pos.z
+				)
 
 				go.set_position(claypipe_pos, claypipe)
 			end

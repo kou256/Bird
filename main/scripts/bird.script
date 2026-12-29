@@ -17,7 +17,7 @@ function init(self)
 	self.flying_power = FLYING_POWER
 end
 
-function update(self, dt)
+function update(self, _dt)
 	if self.is_alive == true then
 		if self.can_move == true then
 			self.position = go.get_position("/bird")
@@ -38,7 +38,7 @@ function update(self, dt)
 	end
 end
 
-function on_message(self, message_id, message, sender)
+function on_message(self, message_id, message, _sender)
 	if message_id == hash("instruction") then
 		if message.content == hash("start_move") then
 			self.can_move = true
@@ -47,7 +47,7 @@ function on_message(self, message_id, message, sender)
 			self.is_alive = false
 			self.can_move = false
 
-			msg.post("/bird#bird_image", "play_animation", {id = hash("bird_died")})
+			msg.post("/bird#bird_image", "play_animation", { id = hash("bird_died") })
 		-- 最初の状態に戻す
 		elseif message.content == hash("restart_move") then
 			self.is_alive = true
@@ -60,13 +60,13 @@ function on_message(self, message_id, message, sender)
 
 			self.flying_power = FLYING_POWER
 
-			msg.post("/bird#bird_image", "play_animation", {id = hash("flip")})
+			msg.post("/bird#bird_image", "play_animation", { id = hash("flip") })
 		elseif message.content == hash("fly_high") then
 			self.flying_power = FLYING_POWER
 		end
 	elseif message_id == hash("trigger_response") then
 		if message.group == hash("Object") then
-			msg.post("/game_master#game_master", "event", {content = hash("crash_bird")})
+			msg.post("/game_master#game_master", "event", { content = hash("crash_bird") })
 		end
 	end
 end

@@ -1,0 +1,91 @@
+---
+base: lua51
+name: Defold
+
+globals:
+  # Defold ライフサイクルコールバック関数
+  init:
+    property: new-fields
+  final:
+    property: new-fields
+  update:
+    property: new-fields
+  fixed_update:
+    property: new-fields
+  on_message:
+    property: new-fields
+  on_input:
+    property: new-fields
+  on_reload:
+    property: new-fields
+
+  # Defold 組み込みモジュール・グローバル関数
+  b2d:
+    any: true
+  bit:
+    any: true
+  buffer:
+    any: true
+  camera:
+    any: true
+  collectionfactory:
+    any: true
+  collectionproxy:
+    any: true
+  crash:
+    any: true
+  factory:
+    any: true
+  go:
+    any: true
+  gui:
+    any: true
+  hash:
+    args:
+      - type: string
+  hash_to_hex:
+    args:
+      - type: any
+  html5:
+    any: true
+  http:
+    any: true
+  image:
+    any: true
+  json:
+    any: true
+  label:
+    any: true
+  model:
+    any: true
+  msg:
+    any: true
+  particlefx:
+    any: true
+  physics:
+    any: true
+  pprint:
+    args:
+      - type: any
+  profiler:
+    any: true
+  render:
+    any: true
+  resource:
+    any: true
+  sound:
+    any: true
+  sprite:
+    any: true
+  sys:
+    any: true
+  tilemap:
+    any: true
+  timer:
+    any: true
+  vmath:
+    any: true
+  window:
+    any: true
+  zlib:
+    any: true
